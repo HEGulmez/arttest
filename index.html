@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Art - Static Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="player-layout">
+        <div class="sidebar" id="sidebar">
+            <div id="step-list">
+                <!-- Steps will be injected here via JS -->
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <div class="logo">String Art Player</div>
+                <div class="settings">
+                    <label for="speed-select">Speed:</label>
+                    <select id="speed-select">
+                        <option value="100">0.5x</option>
+                        <option value="50" selected>1x</option>
+                        <option value="20">2x</option>
+                        <option value="5">4x</option>
+                        <option value="1">MAX</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="board-wrapper">
+                <div id="canvas-container">
+                    <canvas id="art-canvas" width="800" height="800"></canvas>
+                    <div id="central-step-label"></div>
+                </div>
+                <div class="quadrant-outer-label q-outer-a">A</div>
+                <div class="quadrant-outer-label q-outer-b">B</div>
+                <div class="quadrant-outer-label q-outer-c">C</div>
+                <div class="quadrant-outer-label q-outer-d">D</div>
+            </div>
+
+            <div class="controls-panel">
+                <button class="icon-btn" id="btn-prev" title="Previous Step">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z" />
+                    </svg>
+                </button>
+                <button class="icon-btn play-btn" id="btn-play" title="Play">
+                    <svg id="icon-play" viewBox="0 0 24 24" width="32" height="32" style="display: block;">
+                        <path fill="currentColor" d="M8 5v14l11-7z" />
+                    </svg>
+                    <svg id="icon-pause" viewBox="0 0 24 24" width="32" height="32" style="display: none;">
+                        <path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                    </svg>
+                </button>
+                <button class="icon-btn" id="btn-next" title="Next Step">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="footer">
+                <span id="step-counter">0 / 0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

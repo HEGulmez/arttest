@@ -1,0 +1,245 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+.player-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 120px;
+    background-color: #111;
+    border-right: 1px solid #333;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.step-item {
+    padding: 12px 5px;
+    text-align: center;
+    font-size: 14px;
+    color: #aaa;
+    border-bottom: 1px solid #222;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.step-item:hover {
+    background-color: #222;
+    color: #fff;
+}
+
+.step-item.active {
+    background-color: #fff;
+    color: #e60000;
+    font-weight: bold;
+    border-radius: 4px;
+    margin: 2px;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #000 100%);
+}
+
+.header {
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 300;
+    font-style: italic;
+    color: #ccc;
+}
+
+.settings select {
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 5px 10px;
+    border-radius: 4px;
+    outline: none;
+}
+
+/* Board Area */
+.board-wrapper {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#canvas-container {
+    position: relative;
+    width: 80vh;
+    height: 80vh;
+    max-width: 80vw;
+    max-height: 80vw;
+    border-radius: 50%;
+    border: 2px solid #333;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    background-color: #000;
+}
+
+/* Quadrant Lines & Labels */
+#canvas-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: #222;
+}
+
+#canvas-container::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: #222;
+}
+
+/* Quadrant Outer Labels */
+.quadrant-outer-label {
+    position: absolute;
+    font-size: 40px;
+    font-weight: bold;
+    color: #666;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Position around the canvas-container directly. 
+   The canvas-container is 80vh x 80vh. These labels are inside #canvas-container or its wrapper?
+   Wait, if we place them relative to .board-wrapper (which holds #canvas-container), we can do: */
+.q-outer-a {
+    top: 10%;
+    left: 10%;
+    transform: translate(-50%, -50%);
+}
+
+.q-outer-b {
+    top: 10%;
+    right: 10%;
+    transform: translate(50%, -50%);
+}
+
+.q-outer-d {
+    bottom: 10%;
+    left: 10%;
+    transform: translate(-50%, 50%);
+}
+
+.q-outer-c {
+    bottom: 10%;
+    right: 10%;
+    transform: translate(50%, 50%);
+}
+
+/* Central Step Readout */
+#central-step-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 15vh;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.1);
+    /* Slightly visible text in center */
+    pointer-events: none;
+    user-select: none;
+    z-index: 5;
+    white-space: nowrap;
+}
+
+
+#art-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+/* Controls */
+.controls-panel {
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-btn {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    outline: none;
+}
+
+.icon-btn:hover {
+    background-color: #333;
+    border-color: #555;
+}
+
+.play-btn {
+    width: 60px;
+    height: 60px;
+}
+
+.footer {
+    height: 40px;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    padding-bottom: 10px;
+}
+
+/* Target Dot styles for canvas */
+.target-indicator {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: red;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    display: none;
+}
